@@ -1,0 +1,67 @@
+# mrex_vision
+
+Vision perception plugin (`execution.vision`) for the M-REx micromanipulation platform.
+
+The module owns two cameras and three perception pipelines:
+
+| Camera | Target | Method | Output |
+| --- | --- | --- | --- |
+| Microscope CCD (Basler Pylon) | Drosophila embryos | YOLOv8-OBB rotated boxes | `TargetBatch` -> `/mrex_bb_targets` |
+| Microscope CCD (same camera) | Tool tip | OpenCV threshold + contour geometry | `ToolState` -> `/mrex_bb_tool` |
+| Side camera (Sony A7m3 via capture card) | ArUco marker on the mechanism | OpenCV ArUco + solvePnP | `Pose6D` -> `/mrex_bb_ee_pose` |
+
+It also publishes the semantic events `vision.target_settled` and
+`vision.mechanism_identified`. It never sends serial or actuator commands directly.
+
+## Status
+
+Phase 1 (skeleton + pure logic):
+
+- packaging (`pyproject.toml`), plugin manifest (`manifest.yaml`), config schema and defaults
+- `core/`: data types, capability protocols, rotation/pose geometry, camera calibration
+  model, OBB embryo geometry, settling state machine
+- standalone CLI skeleton (`mrex-vision info`, `mrex-vision check-config`)
+- unit tests for the core layer and plugin lifecycle
+
+Backends (YOLO-OBB, OpenCV ArUco / tip / chessboard calibration, camera sources),
+pipelines and runtime wiring (blackboard, events, artifact store) follow in later
+phases.
+
+## Layout
+
+```text
+configs/                     config schema, default config, profile overlays
+src/mrex_vision/
+  core/                      types, ports, geometry, calibration, embryo model, settling
+  backends/                  third-party implementations (added in phase 2)
+  pipelines/                 scenario composition (added in phase 3)
+  runtime/                   blackboard / events / artifact store wiring (added in phase 4)
+  plugin.py                  VisionPlugin(IPlugin) lifecycle entry
+  cli.py                     standalone CLI
+tests/                       core, config, standalone and contract tests
+training/                    offline datasets, OBB training scripts and weights
+tools/                       offline evaluation utilities
+docs/                        architecture, migration notes and runbook
+```
+
+Dependency direction: `runtime -> pipelines -> core` and `pipelines -> backends -> core`.
+Third-party vision libraries (`cv2`, `torch`, `ultralytics`, `pypylon`) may only be
+imported from `backends/`.
+
+## Development
+
+```bash
+uv sync --extra dev
+uv run pytest
+
+# optional: run plugin contract tests against the sibling contracts checkout
+uv pip install -e ../mrex_contracts
+uv run --no-sync pytest
+
+# type checking
+uv run mypy
+
+# CLI
+uv run mrex-vision info
+uv run mrex-vision check-config configs/vision.default.yaml
+```

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mrex:vision:config:0.1.0",
+  "title": "mrex_vision configuration",
+  "description": "Configuration for the execution.vision plugin. Paths may contain ${VAR} placeholders resolved from the environment; calibrations are referenced by Artifact Store id instead of embedding matrices.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cameras", "pipelines"],
+  "properties": {
+    "cameras": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ccd", "mechanism"],
+      "properties": {
+        "ccd": { "$ref": "#/$defs/camera" },
+        "mechanism": { "$ref": "#/$defs/camera" }
+      }
+    },
+    "pipelines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["embryo", "tool_tip", "mechanism_pose"],
+      "properties": {
+        "embryo": { "$ref": "#/$defs/embryo_pipeline" },
+        "tool_tip": { "$ref": "#/$defs/tool_tip_pipeline" },
+        "mechanism_pose": { "$ref": "#/$defs/mechanism_pose_pipeline" }
+      }
+    }
+  },
+  "$defs": {
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "calibration"],
+      "properties": {
+        "source": { "$ref": "#/$defs/source" },
+        "calibration": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["basler", "uvc_video", "video_file", "image_dir"] },
+        "index": { "type": "integer", "minimum": 0 },
+        "path": { "type": "string", "minLength": 1 },
+        "exposure_us": { "type": "number", "exclusiveMinimum": 0 },
+        "gain": { "type": "number", "minimum": 0 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "uvc_video" } }, "required": ["kind"] },
+          "then": { "required": ["index"] }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["video_file", "image_dir"] } }, "required": ["kind"] },
+          "then": { "required": ["path"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "basler" } }, "required": ["kind"] },
+          "then": { "not": { "required": ["path"] } }
+        }
+      ]
+    },
+    "embryo_pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detector"],
+      "properties": {
+        "detector": { "$ref": "#/$defs/embryo_detector" }
+      }
+    },
+    "embryo_detector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend", "weights"],
+      "properties": {
+        "backend": { "type": "string", "enum": ["yolo_obb"] },
+        "weights": { "type": "string", "minLength": 1 },
+        "conf": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "tool_tip_pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["segmenter"],
+      "properties": {
+        "segmenter": { "$ref": "#/$defs/tip_segmenter" }
+      }
+    },
+    "tip_segmenter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend"],
+      "properties": {
+        "backend": { "type": "string", "enum": ["threshold_contour"] },
+        "threshold": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "blur_kernel": { "type": "integer", "minimum": 1 },
+        "min_area_px": { "type": "number", "minimum": 0 }
+      }
+    },
+    "mechanism_pose_pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fiducial"],
+      "properties": {
+        "fiducial": { "$ref": "#/$defs/fiducial" }
+      }
+    },
+    "fiducial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend", "dictionary", "marker_length_m"],
+      "properties": {
+        "backend": { "type": "string", "enum": ["aruco"] },
+        "dictionary": { "type": "string", "minLength": 1 },
+        "marker_length_m": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

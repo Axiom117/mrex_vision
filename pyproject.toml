@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mrex-vision"
+description = "Vision perception plugin (execution.vision) for the M-REx micromanipulation platform"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+    "jsonschema>=4.21",
+]
+
+[project.optional-dependencies]
+# mrex-contracts is supplied by the M-REx microkernel environment and is not
+# published to a package index. Install it from a local checkout for the
+# plugin contract tests: uv pip install -e ../mrex_contracts
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+    "types-jsonschema>=4.21",
+]
+
+[project.scripts]
+mrex-vision = "mrex_vision.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "mrex_vision.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mrex_vision = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/mrex_vision"]
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = "mrex_vision.*"
+disallow_untyped_defs = true

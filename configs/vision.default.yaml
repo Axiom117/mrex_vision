@@ -1,0 +1,30 @@
+# Default configuration for mrex_vision.
+# ${VAR} placeholders are resolved from the environment when expand_env() is applied.
+cameras:
+  ccd:
+    source:
+      kind: basler
+      exposure_us: 10000
+      gain: 0.0
+    calibration: calibration.ccd.v1
+  mechanism:
+    source:
+      kind: uvc_video
+      index: 0
+    calibration: calibration.a7m3.v1
+
+pipelines:
+  embryo:
+    detector:
+      backend: yolo_obb
+      weights: "${MREX_MODEL_DIR}/embryo_obb.pt"
+      conf: 0.3
+  tool_tip:
+    segmenter:
+      backend: threshold_contour
+      threshold: 100
+  mechanism_pose:
+    fiducial:
+      backend: aruco
+      dictionary: DICT_6X6_50
+      marker_length_m: 0.008

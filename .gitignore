@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and tooling caches
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model weights and datasets (stored outside the repository)
+training/weights/*
+!training/weights/.gitkeep
+*.pt
+*.onnx
+*.engine
+
+# Runtime artifacts
+artifacts/
+
+# macOS
+.DS_Store

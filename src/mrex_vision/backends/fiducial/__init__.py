@@ -1,0 +1,1 @@
+"""FiducialDetector implementations: aruco."""

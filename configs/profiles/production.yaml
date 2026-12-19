@@ -1,0 +1,11 @@
+# Production profile overlay: both cameras are real hardware.
+cameras:
+  ccd:
+    source:
+      kind: basler
+      exposure_us: 10000
+      gain: 0.0
+  mechanism:
+    source:
+      kind: uvc_video
+      index: 0

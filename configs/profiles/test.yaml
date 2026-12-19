@@ -1,0 +1,10 @@
+# Test profile overlay: deterministic offline media for automated tests.
+cameras:
+  ccd:
+    source:
+      kind: image_dir
+      path: "${MREX_VISION_TEST_DIR}/ccd"
+  mechanism:
+    source:
+      kind: video_file
+      path: "${MREX_VISION_TEST_DIR}/mechanism.mp4"

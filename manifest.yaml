@@ -1,0 +1,27 @@
+# Plugin manifest for the vision module.
+# Field set follows the external-module specification (6.3). The bundled
+# mrex-contracts v0.1.0 manifest schema predates the capabilities / profiles
+# fields (6.3 section 4.1); validate_manifest() can be enabled once the L0
+# schema is updated.
+manifest_version: "1.0"
+plugin_id: "execution.vision"
+description: "Multi-camera vision perception: embryo OBB detection, tool-tip tracking and mechanism ArUco pose."
+domain: "execution"
+version: "0.1.0"
+contract_version: "0.1.0"
+runtime: "python_inproc"
+entry: "mrex_vision.plugin:VisionPlugin"
+requires:
+  - "mrex-contracts>=0.1.0,<0.2.0"
+  - "realtime_blackboard"
+  - "event_bus"
+  - "artifact_store"
+capabilities:
+  - "vision.embryo_detection"
+  - "vision.embryo_pose"
+  - "vision.tool_tip_pose"
+  - "vision.mechanism_aruco_pose"
+  - "vision.camera_calibration"
+  - "vision.target_settling"
+config_schema: "configs/vision.schema.json"
+profiles: ["production", "rehearsal", "test"]
