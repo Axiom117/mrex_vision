@@ -1,0 +1,312 @@
+{
+  "version": "4.3.5",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "direction": 4.71238898038469,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          1138.0,
+          1023.0
+        ],
+        [
+          1138.0,
+          952.0
+        ],
+        [
+          1176.0,
+          952.0
+        ],
+        [
+          1176.0,
+          1023.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 0.4844779378704443,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          723.68,
+          535.2
+        ],
+        [
+          808.46,
+          579.82
+        ],
+        [
+          792.32,
+          610.49
+        ],
+        [
+          707.54,
+          565.87
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 0.7853981633974483,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          848.5,
+          511.5
+        ],
+        [
+          919.5,
+          582.5
+        ],
+        [
+          894.5,
+          607.5
+        ],
+        [
+          823.5,
+          536.5
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 1.4000470406252103,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          1233.13,
+          0.0
+        ],
+        [
+          1247.68,
+          84.41
+        ],
+        [
+          1214.95,
+          90.05
+        ],
+        [
+          1200.4,
+          5.64
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 0.7853981633974481,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          236.5,
+          420.5
+        ],
+        [
+          306.0,
+          490.0
+        ],
+        [
+          276.0,
+          520.0
+        ],
+        [
+          206.5,
+          450.5
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 1.058406896093281,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          333.07,
+          459.34
+        ],
+        [
+          382.39,
+          547.03
+        ],
+        [
+          347.45,
+          566.69
+        ],
+        [
+          298.12,
+          478.99
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 0.4312253153454438,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          575.2785286458333,
+          599.7592447916667
+        ],
+        [
+          659.2785286458333,
+          638.4092447916667
+        ],
+        [
+          643.7685286458333,
+          672.1192447916666
+        ],
+        [
+          559.7585286458333,
+          633.4692447916666
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 5.780461710060858,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          524.6429478374561,
+          620.9754456576069
+        ],
+        [
+          608.7012212379833,
+          574.7600675576476
+        ],
+        [
+          626.9623646625438,
+          607.9806220507267
+        ],
+        [
+          542.9138067101997,
+          654.1983687086007
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 6.279946788623471,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          243.15595714372253,
+          426.0115550807764
+        ],
+        [
+          343.7635886117589,
+          425.69063391948134
+        ],
+        [
+          343.898873585444,
+          465.7817912733905
+        ],
+        [
+          243.27763617008162,
+          466.1065696613269
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "direction": 5.780461710060858,
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          517.1315546082894,
+          609.0288310742736
+        ],
+        [
+          601.1898280088167,
+          562.8134529743144
+        ],
+        [
+          619.4509714333772,
+          596.0340074673934
+        ],
+        [
+          535.402413481033,
+          642.2517541252674
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "Image__2026-12-19__12-25-54.bmp",
+  "imageData": null,
+  "imageHeight": 1024,
+  "imageWidth": 1280,
+  "description": ""
+}

@@ -1,0 +1,251 @@
+{
+  "version": "4.3.5",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          1252.0,
+          687.0
+        ],
+        [
+          1252.0,
+          568.0
+        ],
+        [
+          1279.0,
+          568.0
+        ],
+        [
+          1279.0,
+          687.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 4.71238898038469
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          603.37,
+          340.07
+        ],
+        [
+          646.98,
+          245.81
+        ],
+        [
+          680.17,
+          261.17
+        ],
+        [
+          636.56,
+          355.43
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 5.145742814020127
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          827.71,
+          811.9
+        ],
+        [
+          892.5,
+          731.3
+        ],
+        [
+          925.8,
+          758.08
+        ],
+        [
+          861.01,
+          838.67
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 5.389516529402048
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          258.08,
+          311.19
+        ],
+        [
+          336.68,
+          215.74
+        ],
+        [
+          373.94,
+          246.42
+        ],
+        [
+          295.34,
+          341.87
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 5.4013134009247175
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          899.95,
+          224.97
+        ],
+        [
+          966.92,
+          330.72
+        ],
+        [
+          922.27,
+          359.0
+        ],
+        [
+          855.29,
+          253.25
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 1.0062269483546014
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          690.69,
+          691.07
+        ],
+        [
+          786.0,
+          692.42
+        ],
+        [
+          785.46,
+          730.56
+        ],
+        [
+          690.15,
+          729.21
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 0.014087162316434256
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          707.63,
+          732.2
+        ],
+        [
+          791.73,
+          726.38
+        ],
+        [
+          794.04,
+          759.76
+        ],
+        [
+          709.94,
+          765.58
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 6.214092644704254
+    },
+    {
+      "label": "Embryo",
+      "score": null,
+      "points": [
+        [
+          1065.51,
+          1042.14
+        ],
+        [
+          1111.99,
+          987.04
+        ],
+        [
+          1131.9,
+          1003.84
+        ],
+        [
+          1085.43,
+          1058.94
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rotation",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": [],
+      "direction": 5.4130627372210665
+    }
+  ],
+  "imagePath": "Image__2026-12-19__12-35-42.bmp",
+  "imageData": null,
+  "imageHeight": 1024,
+  "imageWidth": 1280
+}

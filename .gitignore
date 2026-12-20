@@ -14,6 +14,12 @@ dist/
 # Model weights and datasets (stored outside the repository)
 training/weights/*
 !training/weights/.gitkeep
+training/datasets/*
+!training/datasets/.gitkeep
+!training/datasets/preannotate.py
+!training/datasets/raw_data/
+training/datasets/raw_data/*
+!training/datasets/raw_data/*.json
 *.pt
 *.onnx
 *.engine

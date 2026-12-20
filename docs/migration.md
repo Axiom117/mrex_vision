@@ -9,8 +9,8 @@ Sources: `mrex_vision_drosophila` (YOLOv8-OBB embryo detection) and
 | --- | --- | --- |
 | drosophila `stage1_obb/test_obb.py` (OBB -> grasp geometry) | `core/embryo_model.py` | Long/short axis normalisation, angle wrap, grasp points |
 | drosophila `pipeline.py` | `pipelines/embryo.py` + `backends/detection/yolo_obb.py` | OBB single stage only |
-| drosophila `stage1_obb/train_obb.py` | `training/stage1_obb/` | Offline training asset |
-| drosophila `utility/*.py`, `datasets/`, `raw_data/` | `training/datasets/` | Data is not committed |
+| drosophila `stage1_obb/train_obb.py` | `training/embryo_obb/` | Offline training asset |
+| drosophila `utility/*.py`, `datasets/`, `raw_data/` | `training/datasets/` | Scripts and annotation JSON committed; raw images, caches and previews are not |
 | drosophila `old_version/`, `stage2_spike/` | Not migrated | Historical keypoint/detect experiments |
 | pose_estimation `01_capture_calib_images.py` | `backends/sources/basler_pylon.py` + `cli.py` | Camera capture capability |
 | pose_estimation `02_run_calibration.py` | `backends/calibration/chessboard_opencv.py` + `pipelines/calibration.py` | Output becomes a versioned calibration artifact |
