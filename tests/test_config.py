@@ -54,7 +54,8 @@ def test_validate_config_rejects_unknown_backend():
 
 def test_default_config_ignores_non_target_embryo_labels():
     detector = load_config(DEFAULT_CONFIG)["pipelines"]["embryo"]["detector"]
-    assert detector["ignored_labels"] == ["Embryo_shriveled", "Embryo_cluster"]
+    assert detector["ignored_labels"] == ["Embryo_shriveled"]
+    assert detector["reject_overlapping"] is True
 
 
 def test_validate_config_rejects_duplicate_ignored_labels():

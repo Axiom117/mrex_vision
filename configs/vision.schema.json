@@ -84,7 +84,8 @@
           "type": "array",
           "items": { "type": "string", "minLength": 1 },
           "uniqueItems": true
-        }
+        },
+        "reject_overlapping": { "type": "boolean" }
       }
     },
     "tool_tip_pipeline": {

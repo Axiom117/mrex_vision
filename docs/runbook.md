@@ -39,23 +39,27 @@ Class order is fixed by `training/embryo_obb/classes.txt` and
 
 | Class id | Label | Role |
 | --- | --- | --- |
-| 0 | `Embryo` | Single, plump, non-touching embryo; the only manipulation target |
+| 0 | `Embryo` | Embryo candidate; post-inference, isolated boxes are the manipulation targets |
 | 1 | `Embryo_shriveled` | Shriveled/deflated embryo; ignored at inference |
-| 2 | `Embryo_cluster` | Touching/overlapping cluster estimate; ignored at inference |
 
-- `training/datasets/preannotate.py` writes `Embryo` for single-mask detections
-  and `Embryo_cluster` for `cluster_fit` ellipse estimates. `Embryo_shriveled`
-  is assigned manually during review in X-AnyLabeling.
-- To expose all three labels in X-AnyLabeling, add them to the `labels` list in
+- `training/datasets/preannotate.py` writes `Embryo` for both single-mask and
+  `cluster_fit` proposals. `Embryo_shriveled` is assigned manually during review
+  in X-AnyLabeling.
+- Touching/cluster boxes are **not** a training class: after inference,
+  `pipelines.embryo.detector.reject_overlapping: true` drops every detection
+  whose OBB overlaps another detection (`mrex_vision.core.detection.boxes_overlap`
+  / `filter_isolated_boxes`), keeping only isolated single-embryo boxes. Apply
+  `filter_ignored_labels` first, then `filter_isolated_boxes` on the remaining
+  `Embryo` boxes.
+- To expose both labels in X-AnyLabeling, add them to the `labels` list in
   `~/.xanylabelingrc` (or edit a shape's label directly):
-  `labels: [Embryo, Embryo_shriveled, Embryo_cluster]`.
+  `labels: [Embryo, Embryo_shriveled]`.
 - Export reviewed annotations with X-AnyLabeling's YOLO OBB exporter and select
   `training/embryo_obb/classes.txt` as the classes file, then place the split
   under the `path` configured in `training/embryo_obb/dataset.yaml`.
-- `pipelines.embryo.detector.ignored_labels` (default:
-  `["Embryo_shriveled", "Embryo_cluster"]`) lists classes filtered out before
-  they become manipulation targets; `mrex_vision.core.detection.filter_ignored_labels`
-  implements the pure filter.
+- `pipelines.embryo.detector.ignored_labels` (default: `["Embryo_shriveled"]`)
+  lists classes filtered out before they become manipulation targets;
+  `mrex_vision.core.detection.filter_ignored_labels` implements the pure filter.
 
 ## Current phase status
 
