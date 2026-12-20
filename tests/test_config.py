@@ -52,6 +52,18 @@ def test_validate_config_rejects_unknown_backend():
         validate_config(config)
 
 
+def test_default_config_ignores_non_target_embryo_labels():
+    detector = load_config(DEFAULT_CONFIG)["pipelines"]["embryo"]["detector"]
+    assert detector["ignored_labels"] == ["Embryo_shriveled", "Embryo_cluster"]
+
+
+def test_validate_config_rejects_duplicate_ignored_labels():
+    config = copy.deepcopy(load_config(DEFAULT_CONFIG))
+    config["pipelines"]["embryo"]["detector"]["ignored_labels"] = ["Embryo", "Embryo"]
+    with pytest.raises(ConfigError, match="config validation failed"):
+        validate_config(config)
+
+
 def test_validate_config_rejects_missing_section():
     config = copy.deepcopy(load_config(DEFAULT_CONFIG))
     del config["cameras"]["mechanism"]

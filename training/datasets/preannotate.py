@@ -1,4 +1,9 @@
-"""Pre-annotate embryo OBBs (X-AnyLabeling JSON) using MobileSAM + classical foreground recovery."""
+"""Pre-annotate embryo OBBs (X-AnyLabeling JSON) using MobileSAM + classical foreground recovery.
+
+Generated boxes use ``Embryo`` for single-mask detections and ``Embryo_cluster``
+for ellipses peeled from touching/overlapping masks. Reviewers assign
+``Embryo_shriveled`` manually in X-AnyLabeling.
+"""
 from __future__ import annotations
 
 import json
@@ -21,6 +26,16 @@ WEIGHTS = REPO / "training/weights/mobile_sam.pt"
 KIND_SINGLE = "single"
 KIND_CLUSTER_FIT = "cluster_fit"
 KIND_CLUSTER_BOX = "cluster_box"
+
+LABEL_EMBRYO = "Embryo"
+LABEL_EMBRYO_SHRIVELED = "Embryo_shriveled"
+LABEL_EMBRYO_CLUSTER = "Embryo_cluster"
+LABELS = (LABEL_EMBRYO, LABEL_EMBRYO_SHRIVELED, LABEL_EMBRYO_CLUSTER)
+KIND_LABELS = {
+    KIND_SINGLE: LABEL_EMBRYO,
+    KIND_CLUSTER_FIT: LABEL_EMBRYO_CLUSTER,
+    KIND_CLUSTER_BOX: LABEL_EMBRYO_CLUSTER,
+}
 
 
 # --------------------------------------------------------------------------- masks
@@ -365,7 +380,7 @@ def process_image(stem: str, sam_model, write_json: bool):
             if direction < 0:
                 direction += 2 * math.pi
             shapes.append({
-                "label": "Embryo",
+                "label": KIND_LABELS[b["kind"]],
                 "score": None,
                 "points": [[round(float(x), 2), round(float(y), 2)] for x, y in pts],
                 "group_id": None,
@@ -411,6 +426,7 @@ def main():
         vis = img.copy()
         for b in boxes:
             pts = np.array(corners(b["cx"], b["cy"], b["w"], b["h"], b["theta"]), dtype=np.int32)
+            # Green = Embryo (single), orange = Embryo_cluster (cluster fit estimate).
             color = (0, 220, 0) if b["kind"] == KIND_SINGLE else (0, 165, 255)
             cv2.polylines(vis, [pts], True, color, 3)
         cv2.imwrite(str(PREVIEW_DIR / f"{stem}.jpg"), vis, [cv2.IMWRITE_JPEG_QUALITY, 88])

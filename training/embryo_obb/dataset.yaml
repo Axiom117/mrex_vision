@@ -1,0 +1,12 @@
+# Ultralytics YOLO-OBB dataset configuration.
+# Export X-AnyLabeling annotations as YOLO OBB using classes.txt, then place
+# images/train, images/val, labels/train and labels/val under `path`.
+# Class 0 is the manipulation target; classes 1 and 2 are ignored at inference
+# (configs/vision.default.yaml -> pipelines.embryo.detector.ignored_labels).
+path: ../datasets/embryo_obb
+train: images/train
+val: images/val
+names:
+  0: Embryo
+  1: Embryo_shriveled
+  2: Embryo_cluster

@@ -79,7 +79,12 @@
       "properties": {
         "backend": { "type": "string", "enum": ["yolo_obb"] },
         "weights": { "type": "string", "minLength": 1 },
-        "conf": { "type": "number", "minimum": 0, "maximum": 1 }
+        "conf": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ignored_labels": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
       }
     },
     "tool_tip_pipeline": {

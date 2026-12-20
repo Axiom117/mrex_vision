@@ -19,6 +19,8 @@ pipelines:
       backend: yolo_obb
       weights: "${MREX_MODEL_DIR}/embryo_obb.pt"
       conf: 0.3
+      # Non-target labels excluded from TargetBatch (training/embryo_obb/classes.txt).
+      ignored_labels: ["Embryo_shriveled", "Embryo_cluster"]
   tool_tip:
     segmenter:
       backend: threshold_contour
