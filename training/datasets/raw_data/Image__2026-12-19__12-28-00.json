@@ -4,6 +4,7 @@
   "checked": false,
   "shapes": [
     {
+      "direction": 0.24497872919615515,
       "label": "Embryo",
       "score": null,
       "points": [
@@ -30,42 +31,12 @@
       "shape_type": "rotation",
       "flags": {},
       "attributes": {},
-      "kie_linking": [],
-      "direction": 0.24497872919615515
-    },
-    {
-      "label": "Embryo",
-      "score": null,
-      "points": [
-        [
-          323.56,
-          88.19
-        ],
-        [
-          382.87,
-          138.01
-        ],
-        [
-          364.49,
-          159.89
-        ],
-        [
-          305.18,
-          110.07
-        ]
-      ],
-      "group_id": null,
-      "description": "",
-      "difficult": false,
-      "shape_type": "rotation",
-      "flags": {},
-      "attributes": {},
-      "kie_linking": [],
-      "direction": 0.6986598722209219
+      "kie_linking": []
     }
   ],
   "imagePath": "Image__2026-12-19__12-28-00.bmp",
   "imageData": null,
   "imageHeight": 1024,
-  "imageWidth": 1280
+  "imageWidth": 1280,
+  "description": ""
 }
