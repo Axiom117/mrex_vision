@@ -64,4 +64,9 @@ uv run mypy
 # CLI
 uv run mrex-vision info
 uv run mrex-vision check-config configs/vision.default.yaml
+
+# optional: embryo OBB dataset export + training
+uv sync --extra training
+uv run python training/datasets/export_yolo_obb.py
+uv run python training/embryo_obb/train_obb.py
 ```

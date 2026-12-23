@@ -19,7 +19,8 @@ pipelines:
       backend: yolo_obb
       weights: "${MREX_MODEL_DIR}/embryo_obb.pt"
       conf: 0.3
-      # Non-target label excluded from TargetBatch (training/embryo_obb/classes.txt).
+      # Reserved for a future Embryo_shriveled class; the current dataset only
+      # trains class 0 (Embryo), so this is a no-op until that class is added.
       ignored_labels: ["Embryo_shriveled"]
       # Drop detections whose OBB overlaps another detection (touching/cluster candidates).
       reject_overlapping: true

@@ -40,26 +40,53 @@ Class order is fixed by `training/embryo_obb/classes.txt` and
 | Class id | Label | Role |
 | --- | --- | --- |
 | 0 | `Embryo` | Embryo candidate; post-inference, isolated boxes are the manipulation targets |
-| 1 | `Embryo_shriveled` | Shriveled/deflated embryo; ignored at inference |
+
+The current dataset has only class 0 (`Embryo`). `Embryo_shriveled` is reserved
+for a future revision and is not labeled or trained yet.
 
 - `training/datasets/preannotate.py` writes `Embryo` for both single-mask and
-  `cluster_fit` proposals. `Embryo_shriveled` is assigned manually during review
-  in X-AnyLabeling.
+  `cluster_fit` proposals. Review/correct the JSON files in
+  `training/datasets/raw_data/` with X-AnyLabeling.
+- Generate the YOLO-OBB split from the reviewed JSON files:
+
+  ```bash
+  uv run python training/datasets/export_yolo_obb.py
+  ```
+
+  The script exports normalized 4-point OBB labels, clips boxes that extend past
+  the image border, deduplicates images by MD5, splits deterministically at 8:2
+  (`--seed`, `--train-ratio`), and writes
+  `training/datasets/embryo_obb/{images,labels}/{train,val}` plus
+  `dataset_split.json`. That directory is the `path` configured in
+  `training/embryo_obb/dataset.yaml` and is not committed.
 - Touching/cluster boxes are **not** a training class: after inference,
   `pipelines.embryo.detector.reject_overlapping: true` drops every detection
   whose OBB overlaps another detection (`mrex_vision.core.detection.boxes_overlap`
   / `filter_isolated_boxes`), keeping only isolated single-embryo boxes. Apply
   `filter_ignored_labels` first, then `filter_isolated_boxes` on the remaining
   `Embryo` boxes.
-- To expose both labels in X-AnyLabeling, add them to the `labels` list in
-  `~/.xanylabelingrc` (or edit a shape's label directly):
-  `labels: [Embryo, Embryo_shriveled]`.
-- Export reviewed annotations with X-AnyLabeling's YOLO OBB exporter and select
-  `training/embryo_obb/classes.txt` as the classes file, then place the split
-  under the `path` configured in `training/embryo_obb/dataset.yaml`.
 - `pipelines.embryo.detector.ignored_labels` (default: `["Embryo_shriveled"]`)
   lists classes filtered out before they become manipulation targets;
   `mrex_vision.core.detection.filter_ignored_labels` implements the pure filter.
+  It is a no-op while the dataset has only class 0.
+
+### Training
+
+```bash
+uv sync --extra training
+uv run python training/embryo_obb/train_obb.py
+```
+
+`train_obb.py` trains `yolov8n-obb.pt` on `training/embryo_obb/dataset.yaml`
+(`imgsz=1024`, `epochs=200`, `batch=8`, `freeze=10`, rotation / flip / mosaic /
+HSV augmentation), writes runs under `training/embryo_obb/runs/`, and copies
+`best.pt` to `training/weights/embryo_obb.pt`. Point `MREX_MODEL_DIR` at the
+directory that holds that weights file.
+
+Device selection defaults to `mps` when PyTorch reports Apple Metal (M4 Pro)
+availability, otherwise `cpu`; override with `--device cpu` (or `--device mps`).
+The MPS path was verified on this stack (`torch 2.16.0`, `ultralytics 8.4.254`)
+at the full `imgsz=1024` setting.
 
 ## Current phase status
 

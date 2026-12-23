@@ -14,9 +14,11 @@ dist/
 # Model weights and datasets (stored outside the repository)
 training/weights/*
 !training/weights/.gitkeep
+training/embryo_obb/runs/
 training/datasets/*
 !training/datasets/.gitkeep
 !training/datasets/preannotate.py
+!training/datasets/export_yolo_obb.py
 !training/datasets/raw_data/
 training/datasets/raw_data/*
 !training/datasets/raw_data/*.json

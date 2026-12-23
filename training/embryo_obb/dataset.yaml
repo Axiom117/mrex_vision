@@ -1,13 +1,11 @@
 # Ultralytics YOLO-OBB dataset configuration.
-# Export X-AnyLabeling annotations as YOLO OBB using classes.txt, then place
-# images/train, images/val, labels/train and labels/val under `path`.
-# Class 0 is the manipulation target; class 1 is ignored at inference
-# (configs/vision.default.yaml -> pipelines.embryo.detector.ignored_labels).
+# Generate the split with training/datasets/export_yolo_obb.py. train_obb.py
+# resolves `path` relative to this file before handing it to Ultralytics.
 # Touching/cluster boxes are not a class: they are rejected post-inference
 # when predicted OBBs overlap (pipelines.embryo.detector.reject_overlapping).
 path: ../datasets/embryo_obb
 train: images/train
 val: images/val
+nc: 1
 names:
   0: Embryo
-  1: Embryo_shriveled

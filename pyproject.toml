@@ -24,6 +24,11 @@ dev = [
     "types-PyYAML>=6.0",
     "types-jsonschema>=4.21",
 ]
+training = [
+    "opencv-python>=4.9",
+    "scipy>=1.11",
+    "ultralytics>=8.3",
+]
 
 [project.scripts]
 mrex-vision = "mrex_vision.cli:main"
