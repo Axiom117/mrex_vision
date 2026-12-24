@@ -16,6 +16,8 @@ uv run --no-sync pytest
 
 ## CLI
 
+Full option reference: [CLI.md](CLI.md).
+
 ```bash
 uv run mrex-vision --version
 uv run mrex-vision info

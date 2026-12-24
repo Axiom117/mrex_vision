@@ -44,7 +44,7 @@ src/mrex_vision/
 tests/                       core, config, standalone and contract tests
 training/                    offline datasets, OBB training scripts and weights
 tools/                       offline evaluation utilities
-docs/                        architecture, migration notes and runbook
+docs/                        architecture, migration notes, CLI reference and runbook
 ```
 
 Dependency direction: `runtime -> pipelines -> core` and `pipelines -> backends -> core`.
