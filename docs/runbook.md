@@ -21,6 +21,11 @@ uv run mrex-vision --version
 uv run mrex-vision info
 uv run mrex-vision check-config configs/vision.default.yaml
 uv run mrex-vision check-config configs/profiles/rehearsal.yaml   # profile overlays are fragments; validate after merging
+
+# Offline embryo inference from a video file (virtual camera source)
+uv run mrex-vision run embryo --video tests/video_source/ccd/embryo.mp4 \
+  --weights training/weights/embryo_obb.pt --out artifacts/embryo_video \
+  --video-out artifacts/embryo_video.mp4
 ```
 
 ## Configuration

@@ -29,5 +29,8 @@ training/datasets/raw_data/*
 # Runtime artifacts
 artifacts/
 
+# Offline virtual-camera test media
+tests/video_source/
+
 # macOS
 .DS_Store

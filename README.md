@@ -20,7 +20,9 @@ Phase 1 (skeleton + pure logic):
 - packaging (`pyproject.toml`), plugin manifest (`manifest.yaml`), config schema and defaults
 - `core/`: data types, capability protocols, rotation/pose geometry, camera calibration
   model, OBB embryo geometry, settling state machine
-- standalone CLI skeleton (`mrex-vision info`, `mrex-vision check-config`)
+- standalone CLI (`mrex-vision info`, `mrex-vision check-config`, `mrex-vision run embryo`)
+- offline `video_file` source, YOLO-OBB detector backend and embryo pipeline
+  (`run embryo --video <file>` reuses the same detector/filter/geometry code)
 - unit tests for the core layer and plugin lifecycle
 
 Backends (YOLO-OBB, OpenCV ArUco / tip / chessboard calibration, camera sources),
@@ -64,6 +66,13 @@ uv run mypy
 # CLI
 uv run mrex-vision info
 uv run mrex-vision check-config configs/vision.default.yaml
+
+# offline embryo inference on a recorded video (virtual camera source)
+uv run mrex-vision run embryo \
+  --video tests/video_source/ccd/embryo.mp4 \
+  --weights training/weights/embryo_obb.pt \
+  --out artifacts/embryo_video --jsonl artifacts/embryo_video.jsonl \
+  --video-out artifacts/embryo_video.mp4
 
 # optional: embryo OBB dataset export + training
 uv sync --extra training

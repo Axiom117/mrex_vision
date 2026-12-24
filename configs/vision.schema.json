@@ -46,8 +46,7 @@
         "index": { "type": "integer", "minimum": 0 },
         "path": { "type": "string", "minLength": 1 },
         "exposure_us": { "type": "number", "exclusiveMinimum": 0 },
-        "gain": { "type": "number", "minimum": 0 },
-        "fps": { "type": "number", "exclusiveMinimum": 0 }
+        "gain": { "type": "number", "minimum": 0 }
       },
       "allOf": [
         {
