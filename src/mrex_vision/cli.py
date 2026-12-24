@@ -83,23 +83,28 @@ def _draw_overlay(
 
 def _cmd_run_embryo(args: argparse.Namespace) -> int:
     from .backends.detection.yolo_obb import YoloObbDetector
-    from .backends.sources.video_file import VideoFileSource
+    from .backends.sources import create_source
     from .config import ConfigError, expand_env, load_config_file, validate_config
     from .pipelines.embryo import detect_embryos_detailed
 
     config_path = Path(args.config) if args.config else _default_config_path()
-    video_path = Path(args.video)
-    if not video_path.is_file():
-        print(f"video file not found: '{video_path}'", file=sys.stderr)
+    if args.frames < 0:
+        print("--frames must be non-negative", file=sys.stderr)
         return 1
+    video_path: Path | None = None
+    if args.video:
+        video_path = Path(args.video)
+        if not video_path.is_file():
+            print(f"video file not found: '{video_path}'", file=sys.stderr)
+            return 1
     try:
         config: dict[str, Any] = load_config_file(config_path)
     except ConfigError as exc:
         print(f"invalid: {exc}", file=sys.stderr)
         return 1
 
-    source_config: dict[str, Any] = {"kind": "video_file", "path": str(video_path)}
-    config["cameras"]["ccd"]["source"] = source_config
+    if video_path is not None:
+        config["cameras"]["ccd"]["source"] = {"kind": "video_file", "path": str(video_path)}
     if args.weights:
         config["pipelines"]["embryo"]["detector"]["weights"] = str(args.weights)
     if args.conf is not None:
@@ -112,7 +117,11 @@ def _cmd_run_embryo(args: argparse.Namespace) -> int:
         return 1
 
     detector_config = config["pipelines"]["embryo"]["detector"]
-    source = VideoFileSource(video_path)
+    try:
+        source = create_source(config["cameras"]["ccd"]["source"])
+    except NotImplementedError as exc:
+        print(f"unsupported camera source: {exc}", file=sys.stderr)
+        return 1
     try:
         detector = YoloObbDetector(
             detector_config["weights"],
@@ -131,12 +140,24 @@ def _cmd_run_embryo(args: argparse.Namespace) -> int:
         video_out.parent.mkdir(parents=True, exist_ok=True)
     jsonl_handle = open(args.jsonl, "w", encoding="utf-8") if args.jsonl else None
     video_writer: Any | None = None
+    processed = 0
     try:
-        source.open()
+        try:
+            source.open()
+        except (FileNotFoundError, RuntimeError, OSError, NotImplementedError) as exc:
+            print(f"cannot open camera source: {exc}", file=sys.stderr)
+            return 1
         while True:
-            frame = source.read()
+            if args.frames and processed >= args.frames:
+                break
+            try:
+                frame = source.read()
+            except TimeoutError as exc:
+                print(f"camera frame timeout: {exc}", file=sys.stderr)
+                return 1
             if frame is None:
                 break
+            processed += 1
             geometries, overlapping_geometries = detect_embryos_detailed(
                 frame,
                 detector,
@@ -168,16 +189,21 @@ def _cmd_run_embryo(args: argparse.Namespace) -> int:
                 if video_out is not None:
                     if video_writer is None:
                         codec = "MJPG" if video_out.suffix.lower() == ".avi" else "mp4v"
+                        fps = float(getattr(source, "fps", 30.0) or 30.0)
+                        if not fps > 0.0:
+                            fps = 30.0
                         video_writer = cv2.VideoWriter(
                             str(video_out),
                             cv2.VideoWriter_fourcc(*codec),
-                            source.fps,
+                            fps,
                             (frame.width, frame.height),
                         )
                         if not video_writer.isOpened():
                             print(f"cannot open video writer for '{video_out}'", file=sys.stderr)
                             return 1
                     video_writer.write(overlay)
+    except KeyboardInterrupt:
+        print("interrupted", file=sys.stderr)
     finally:
         source.close()
         if jsonl_handle is not None:
@@ -204,12 +230,24 @@ def build_parser() -> argparse.ArgumentParser:
 
     run = subparsers.add_parser("run", help="run a pipeline offline")
     run_sub = run.add_subparsers(dest="pipeline")
-    embryo = run_sub.add_parser("embryo", help="run embryo OBB detection on a video file")
-    embryo.add_argument("--video", required=True, help="input video file (virtual camera source)")
+    embryo = run_sub.add_parser("embryo", help="run embryo OBB detection on a video file or camera")
+    source_group = embryo.add_mutually_exclusive_group(required=True)
+    source_group.add_argument("--video", default=None, help="input video file (virtual camera source)")
+    source_group.add_argument(
+        "--camera",
+        action="store_true",
+        help="read frames from cameras.ccd.source in the config (e.g. kind: basler)",
+    )
     embryo.add_argument("--config", default=None, help="vision config (default: configs/vision.default.yaml)")
     embryo.add_argument("--weights", default=None, help="override pipelines.embryo.detector.weights")
     embryo.add_argument("--conf", type=float, default=None, help="override detector confidence threshold")
     embryo.add_argument("--imgsz", type=int, default=1024, help="detector input size (default: 1024)")
+    embryo.add_argument(
+        "--frames",
+        type=int,
+        default=0,
+        help="stop after N frames (default: 0: until EOF for --video, Ctrl-C for --camera)",
+    )
     embryo.add_argument("--jsonl", default=None, help="write per-frame results as JSON Lines")
     embryo.add_argument("--out", default=None, help="write overlay PNGs to this directory")
     embryo.add_argument("--video-out", default=None, help="write an annotated playback video (.mp4 / .avi)")

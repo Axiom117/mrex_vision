@@ -26,7 +26,23 @@ uv run mrex-vision check-config configs/profiles/rehearsal.yaml   # profile over
 uv run mrex-vision run embryo --video tests/video_source/ccd/embryo.mp4 \
   --weights training/weights/embryo_obb.pt --out artifacts/embryo_video \
   --video-out artifacts/embryo_video.mp4
+
+# Live embryo inference from the Basler CCD camera (needs the camera + training extras)
+uv sync --extra camera --extra training
+uv run mrex-vision run embryo --camera --weights training/weights/embryo_obb.pt \
+  --frames 100 --out artifacts/embryo_live --video-out artifacts/embryo_live.mp4
 ```
+
+## Basler camera source
+
+- `kind: basler` in `cameras.<id>.source` uses `pypylon` (`uv sync --extra camera`).
+  `exposure_us` and `gain` disable the matching auto mode and are applied after
+  opening; `index` selects the device in Pylon enumeration order (default `0`).
+- `run embryo --camera` reads frames from `cameras.ccd.source`. `--frames`
+  defaults to `0`: all frames until EOF for `--video`, until Ctrl-C for `--camera`.
+- Trained weights are not committed. Copy `training/weights/embryo_obb.pt` from
+  a training machine (AirDrop / `scp`) or point `--weights` / `MREX_MODEL_DIR`
+  at it; `yolov8n-obb.pt` is only needed for retraining.
 
 ## Configuration
 

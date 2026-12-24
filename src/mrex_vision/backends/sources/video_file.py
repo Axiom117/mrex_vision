@@ -23,6 +23,7 @@ class VideoFileSource:
         self._camera_id = camera_id
         self._capture: Any | None = None
         self._seq = 0
+        self._fallback_fps = _DEFAULT_FPS
 
     # Open the video file using OpenCV
     @property

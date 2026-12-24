@@ -29,6 +29,10 @@ training = [
     "scipy>=1.11",
     "ultralytics>=8.3",
 ]
+# Basler cameras through the Pylon runtime (basler_pylon source).
+camera = [
+    "pypylon>=4.0",
+]
 
 [project.scripts]
 mrex-vision = "mrex_vision.cli:main"
@@ -58,3 +62,7 @@ warn_unused_configs = true
 [[tool.mypy.overrides]]
 module = "mrex_vision.*"
 disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = "pypylon"
+ignore_missing_imports = true

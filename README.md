@@ -23,6 +23,7 @@ Phase 1 (skeleton + pure logic):
 - standalone CLI (`mrex-vision info`, `mrex-vision check-config`, `mrex-vision run embryo`)
 - offline `video_file` source, YOLO-OBB detector backend and embryo pipeline
   (`run embryo --video <file>` reuses the same detector/filter/geometry code)
+- Basler Pylon camera source (`camera` extra) and `run embryo --camera`
 - unit tests for the core layer and plugin lifecycle
 
 Backends (YOLO-OBB, OpenCV ArUco / tip / chessboard calibration, camera sources),
@@ -73,6 +74,12 @@ uv run mrex-vision run embryo \
   --weights training/weights/embryo_obb.pt \
   --out artifacts/embryo_video --jsonl artifacts/embryo_video.jsonl \
   --video-out artifacts/embryo_video.mp4
+
+# live embryo inference from the Basler camera (needs the Pylon runtime)
+uv sync --extra camera --extra training
+uv run mrex-vision run embryo --camera \
+  --weights training/weights/embryo_obb.pt --frames 100 \
+  --out artifacts/embryo_live --jsonl artifacts/embryo_live.jsonl
 
 # optional: embryo OBB dataset export + training
 uv sync --extra training
